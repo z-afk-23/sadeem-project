@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سديم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="loginScreen" class="login-screen active-screen">
+<div class="login-card glass-card">
+<div class="login-brand">
+<div class="logo-icon"><i class="fas fa-meteor"></i></div>
+<h1>سديم</h1>
+<p>مجتمع السوق البرمجي والأفكار التقنية</p>
+</div>
+<form id="loginForm" class="login-form">
+<label for="loginNameInput">الاسم</label>
+<input type="text" id="loginNameInput" placeholder="اكتب اسمك للدخول" required>
+<label for="loginPassInput">الرمز السري</label>
+<input type="password" id="loginPassInput" placeholder="أدخل الرمز السري" required>
+<p id="loginErrorMsg" class="error-text"></p>
+<button type="submit" class="primary-btn full-width">تسجيل الدخول</button>
+</form>
+</div>
+</section>
+
+<div id="mainApp" class="main-app hidden-app">
+<div class="app-container">
+<aside class="sidebar">
+<div class="brand">
+<div class="logo-icon"><i class="fas fa-meteor"></i></div>
+<div>
+<h1>سديم</h1>
+<p id="sidebarUsernameDisplay">@سديم</p>
+</div>
+</div>
+
+<nav class="nav-menu">
+<button class="nav-item active" data-tab="feed">
+<i class="fas fa-globe"></i>
+<span>الخط الزمني</span>
+</button>
+<button class="nav-item" data-tab="messages">
+<i class="fas fa-paper-plane"></i>
+<span>الرسائل</span>
+<span class="badge" id="unreadBadge">3</span>
+</button>
+<button class="nav-item" data-tab="account">
+<i class="fas fa-user-gear"></i>
+<span>الحساب والإعدادات</span>
+</button>
+<button class="nav-item" data-tab="about">
+<i class="fas fa-circle-info"></i>
+<span>حول البرنامج</span>
+</button>
+</nav>
+
+<div class="communities-box glass-card">
+<h3><i class="fas fa-layer-group"></i> المجتمعات</h3>
+<ul id="communityFilterList">
+<li class="active" data-community="all"># الكل</li>
+<li data-community="bookmarks"><i class="fas fa-bookmark"></i> المحفوظات</li>
+<li data-community="r/سوق_العمل">r/سوق_العمل</li>
+<li data-community="r/تطوير_الويب">r/تطوير_الويب</li>
+<li data-community="r/الذكاء_الاصطناعي">r/الذكاء_الاصطناعي</li>
+<li data-community="r/أفكار_مشاريع">r/أفكار_مشاريع</li>
+</ul>
+</div>
+
+<div class="devs-mini-card glass-card">
+<div class="avatars-pair">
+<span class="av av-1">أ</span>
+<span class="av av-2">ز</span>
+</div>
+<div class="devs-names">
+<strong>ابرار حازم حسين</strong>
+<strong>زهراء حميد طعيمه</strong>
+<small>إشراف: د. سراج رزوقي عباس</small>
+</div>
+</div>
+</aside>
+
+<main class="main-content">
+<section id="tab-feed" class="tab-section active">
+<header class="section-header glass-card">
+<h2>السوق البرمجي والأفكار</h2>
+<span id="currentFilterLabel" class="tag">الكل</span>
+</header>
+
+<div class="create-post glass-card">
+<div class="post-input-row">
+<div class="user-avatar" id="postComposerAvatar">س</div>
+<textarea id="postContentInput" placeholder="اكتب فكرة برمجية أو منشوراً حول سوق العمل..."></textarea>
+</div>
+<div class="post-actions-row">
+<div class="post-options">
+<select id="postCommunitySelect">
+<option value="r/سوق_العمل">r/سوق_العمل</option>
+<option value="r/تطوير_الويب">r/تطوير_الويب</option>
+<option value="r/الذكاء_الاصطناعي">r/الذكاء_الاصطناعي</option>
+<option value="r/أفكار_مشاريع">r/أفكار_مشاريع</option>
+</select>
+<select id="postTypeSelect">
+<option value="فكرة مشروع">فكرة مشروع</option>
+<option value="فرصة / سوق عمل">فرصة / سوق عمل</option>
+<option value="نقاش عام">نقاش عام</option>
+</select>
+<select id="postImageSelect">
+<option value="">بدون صورة</option>
+<option value="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80">كود برمجي</option>
+<option value="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80">فضاء وتقنية</option>
+<option value="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80">هندسة برمجيات</option>
+</select>
+</div>
+<button id="publishPostBtn" class="primary-btn">نشر</button>
+</div>
+</div>
+
+<div class="feed-toolbar glass-card">
+<div class="search-box">
+<i class="fas fa-magnifying-glass"></i>
+<input type="text" id="searchPostsInput" placeholder="ابحث في المنشورات...">
+</div>
+<div class="sort-controls">
+<button id="sortLatestBtn" class="sort-btn active">الأحدث</button>
+<button id="sortTopBtn" class="sort-btn">الأعلى تصويتاً</button>
+</div>
+</div>
+
+<div id="postsContainer" class="posts-list"></div>
+</section>
+
+<section id="tab-messages" class="tab-section">
+<div class="chat-wrapper glass-card">
+<div class="chat-sidebar">
+<div class="chat-sidebar-header">
+<h3>الرسائل</h3>
+<button id="openNewChatModalBtn" class="icon-btn">
+<i class="fas fa-plus"></i> مراسلة جديدة
+</button>
+</div>
+<div id="conversationsList" class="conversations-list"></div>
+</div>
+
+<div class="chat-main">
+<div class="chat-header" id="activeChatHeader">
+<div>
+<h4 id="chatPartnerName">اختر محادثة</h4>
+<small id="chatPartnerRole">متصل الآن</small>
+</div>
+</div>
+<div id="chatMessagesArea" class="chat-messages"></div>
+<div id="typingIndicator" class="typing-indicator"></div>
+<form id="sendMessageForm" class="chat-input-form">
+<input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." autocomplete="off" required>
+<button type="submit" class="primary-btn"><i class="fas fa-paper-plane"></i></button>
+</form>
+</div>
+</div>
+</section>
+
+<section id="tab-account" class="tab-section">
+<div class="account-container glass-card">
+<h2>إعدادات الحساب</h2>
+<p class="account-subtitle">يمكنك تعديل بيانات الحساب أو إعادة تعيين الرمز السري.</p>
+
+<form id="updateAccountForm" class="account-form">
+<label for="accountDisplayNameInput">الاسم الظاهر</label>
+<input type="text" id="accountDisplayNameInput" required>
+
+<label for="accountUsernameInput">اسم المستخدم</label>
+<input type="text" id="accountUsernameInput" required>
+
+<div class="account-actions">
+<button type="submit" class="primary-btn">حفظ بيانات الحساب</button>
+<button type="button" id="resetDataBtn" class="secondary-btn">استعادة البيانات الافتراضية</button>
+<button type="button" id="logoutBtn" class="danger-btn">تسجيل الخروج</button>
+</div>
+</form>
+
+<div class="reset-pass-box">
+<h3>إعادة تعيين الرمز السري</h3>
+<p class="account-subtitle">بعد حفظ الرمز الجديد يصبح الرمز القديم غير صالح للدخول.</p>
+<form id="resetPasswordForm" class="account-form">
+<label for="currentPassResetInput">الرمز السري الحالي</label>
+<input type="password" id="currentPassResetInput" placeholder="أدخل الرمز السري الحالي" required>
+
+<label for="newPassResetInput">الرمز السري الجديد</label>
+<input type="password" id="newPassResetInput" placeholder="أدخل الرمز السري الجديد" required>
+
+<label for="confirmPassResetInput">تأكيد الرمز السري الجديد</label>
+<input type="password" id="confirmPassResetInput" placeholder="أعد كتابة الرمز السري الجديد" required>
+
+<p id="resetPassErrorMsg" class="error-text"></p>
+<button type="submit" class="primary-btn">تحديث الرمز السري</button>
+</form>
+</div>
+</div>
+</section>
+
+<section id="tab-about" class="tab-section">
+<div class="about-container glass-card">
+<div class="about-hero">
+<h2>حول البرنامج</h2>
+<p>منصة تواصل برمجي مستوحاة من X و Reddit مخصصة لنقاشات السوق البرمجي وتبادل الأفكار</p>
+</div>
+
+<div class="academic-box">
+<h3>التوثيق الأكاديمي</h3>
+<div class="academic-grid">
+<div class="ac-item">
+<span>إعداد الطالبتين</span>
+<strong>ابرار حازم حسين</strong>
+<strong>زهراء حميد طعيمه</strong>
+</div>
+<div class="ac-item">
+<span>بإشراف الأستاذ</span>
+<strong>د. سراج رزوقي عباس</strong>
+</div>
+<div class="ac-item">
+<span>طبيعة المشروع</span>
+<strong>تطبيق ويب تفاعلي</strong>
+</div>
+</div>
+</div>
+
+<div class="stats-grid">
+<div class="stat-box">
+<strong id="statPostsCount">0</strong>
+<span>المنشورات</span>
+</div>
+<div class="stat-box">
+<strong id="statMessagesCount">0</strong>
+<span>الرسائل</span>
+</div>
+<div class="stat-box">
+<strong id="statBookmarksCount">0</strong>
+<span>المحفوظات</span>
+</div>
+<div class="stat-box">
+<strong>localStorage</strong>
+<span>حفظ محلي</span>
+</div>
+</div>
+
+<div class="about-details">
+<div class="detail-card">
+<h4>فكرة البرنامج والمنصات المشابهة</h4>
+<p>
+يجمع التطبيق بين سرعة النشر والتفاعل اللحظي كما في X وبين تنظيم المجتمعات التخصصية والتصويت وحفظ المحتوى كما في Reddit، مع محاكاة نشاط مستمر في الخلفية ومراسلات فورية.
+</p>
+</div>
+
+<div class="detail-card">
+<h4>التقنيات المستخدمة</h4>
+<ul>
+<li>HTML5</li>
+<li>CSS3</li>
+<li>JavaScript</li>
+<li>localStorage</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<nav class="mobile-bottom-nav">
+<button class="mob-nav-btn active" data-tab="feed"><i class="fas fa-globe"></i><span>المنشورات</span></button>
+<button class="mob-nav-btn" data-tab="messages"><i class="fas fa-paper-plane"></i><span>الرسائل</span></button>
+<button class="mob-nav-btn" data-tab="account"><i class="fas fa-user-gear"></i><span>الحساب</span></button>
+<button class="mob-nav-btn" data-tab="about"><i class="fas fa-circle-info"></i><span>حول</span></button>
+</nav>
+</div>
+
+<div id="newChatModal" class="modal">
+<div class="modal-content glass-card">
+<div class="modal-header">
+<h3>إنشاء مراسلة جديدة</h3>
+<button id="closeModalBtn" class="close-btn">&times;</button>
+</div>
+<form id="createChatForm">
+<label>الاسم:</label>
+<input type="text" id="newChatName" placeholder="مثال: علي الموسوي" required>
+<label>التخصص:</label>
+<input type="text" id="newChatRole" value="مطور برمجيات">
+<label>رسالة البداية:</label>
+<input type="text" id="newChatFirstMsg" value="مرحباً، يسعدني التواصل معك.">
+<button type="submit" class="primary-btn full-width">بدء المراسلة</button>
+</form>
+</div>
+</div>
+
+<div id="toastNotification" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
